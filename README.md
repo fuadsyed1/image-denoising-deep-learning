@@ -92,6 +92,18 @@ The autoencoder tuning tested learning rates 0.001, 0.0005, and 0.0001 for five 
 - [Team contributions](docs/team_contributions.md)
 - [AI usage disclosure](docs/ai_usage.md)
 
+## Comparison protocol
+
+See [the fair-comparison note](docs/fair_comparison.md) for the validation selection protocol and the limitation that compute budgets were not equal. All methods use the same held-out test images; no wall-clock or energy comparison is claimed.
+
+## Dataset provenance and licensing
+
+See [the CIFAR-10 provenance and licensing note](docs/dataset_provenance_and_license.md). The project downloads the data through torchvision and does not redistribute the image archive. The original distribution page does not clearly identify a standard open dataset license, so no broader license claim is made.
+
+## Reproducibility
+
+Follow [the reproducibility guide](docs/reproducibility.md) for notebook execution order, seeds, noise generation, required artifacts, and runtime version capture. The saved integration notebook recorded PyTorch 2.14.1+cu130; a full package lock was not captured, so the other versions are not guessed.
+
 ## Dataset citation
 
 Krizhevsky, A. (2009). *Learning multiple layers of features from tiny images*. University of Toronto. https://www.cs.toronto.edu/~kriz/cifar.html
