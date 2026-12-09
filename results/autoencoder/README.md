@@ -1,0 +1,1 @@
+Store final training run summaries, tuning results, and selected model checkpoints here. Avoid committing unnecessary temporary files.
