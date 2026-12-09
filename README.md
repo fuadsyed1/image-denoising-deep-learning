@@ -23,30 +23,48 @@ Can a convolutional autoencoder remove additive Gaussian noise from CIFAR-10 ima
 ```
 .
 ├── notebooks/
-│   ├── baseline/
-│   ├── autoencoder/
-│   └── integration/
+│   ├── baseline/       # Abdullah's classical baseline notebook
+│   ├── autoencoder/    # Masum's convolutional autoencoder notebook
+│   └── integration/   # Combined evaluation and comparison notebook
 ├── src/
-│   ├── baseline/
-│   └── autoencoder/
+│   ├── baseline/       # Data, classical filters, evaluation
+│   └── autoencoder/    # Model and training utilities
 ├── results/
-│   ├── baseline/
-│   ├── autoencoder/
-│   └── figures/
-├── docs/
-│   ├── model_card.md
-│   ├── team_contributions.md
-│   └── ai_usage.md
-├── requirements.txt
-└── README.md
+│   ├── baseline/       # Baseline metrics and confidence intervals
+│   ├── autoencoder/    # Test metrics, training summaries, checkpoints
+│   └── figures/        # Comparison plots and reconstructions
+├── docs/               # Model card, contributions, AI disclosure
+└── requirements.txt
 ```
 
-## Code
+## Notebooks
 
-- `src/baseline/` contains CIFAR-10 loading, Gaussian and median filters, metric calculations, and paired bootstrap confidence intervals.
-- `src/autoencoder/` contains the PyTorch model and training/tuning code.
-- `notebooks/` is for the cleaned Colab notebooks used for the baseline, autoencoder, and combined analysis.
-- `results/` is for compact result tables, confidence intervals, model checkpoints, and figures. Do not commit the downloaded CIFAR-10 dataset or temporary runtime files.
+The three Colab notebooks are included with their saved execution outputs:
+
+- [Baseline notebook](notebooks/baseline/Image_Denoising_Baseline_Abdullah.ipynb)
+- [Autoencoder notebook](notebooks/autoencoder/Image_Denoising_Autoencoder_Masum.ipynb)
+- [Integration notebook](notebooks/integration/Image_Denoising_Project.ipynb)
+
+## Results and artifacts
+
+- [Baseline summary](results/baseline/baseline_summary.csv)
+- [Baseline per-image results](results/baseline/baseline_results.npz)
+- [Baseline confidence intervals](results/baseline/baseline_confidence_intervals.npz)
+- [Final comparison summary](results/autoencoder/final_comparison_summary.csv)
+- [Training stability summary](results/autoencoder/training_stability_summary.csv)
+- [Worst-case error analysis](results/autoencoder/worst_case_error_analysis.csv)
+- [Autoencoder test metrics](results/autoencoder/autoencoder_test_metrics.npz)
+- [Final training summary](results/autoencoder/final_training_summary.json)
+- [Learning-rate tuning results](results/autoencoder/tuning_results.json)
+
+The three selected autoencoder checkpoints are in `results/autoencoder/checkpoints/`. Fixed test inputs (approximately 492 MB) are intentionally not included to keep the repository manageable; the notebooks document their generation and use.
+
+### Figures
+
+- [PSNR comparison](results/figures/comparison_PSNR.png)
+- [SSIM comparison](results/figures/comparison_SSIM.png)
+- [MSE comparison](results/figures/comparison_MSE.png)
+- [Reconstruction examples](results/figures/reconstruction_examples.png)
 
 ## Setup
 
@@ -68,18 +86,16 @@ The dataset is downloaded automatically by torchvision when the data-loading cod
 
 The autoencoder tuning tested learning rates 0.001, 0.0005, and 0.0001 for five epochs with seed 42. The selected learning rate was 0.001 based on mean validation PSNR. Exact values are in `results/autoencoder/tuning_results.json`.
 
-## Original Colab notebooks
+## Documentation
 
-The working notebooks are currently stored in Google Drive. Add clean copies to the matching folders in `notebooks/` before treating this repository as the complete reproducibility package.
-
-- Baseline notebook: https://colab.research.google.com/drive/17rbMqKHnHJiBNuj3NRr7MxeQ_tD8xgoj
-- Autoencoder notebook: https://colab.research.google.com/drive/1RxmDzXiAu2qkfTFozxHnmSysUrLFWBCw
-- Integration and comparison notebook: https://colab.research.google.com/drive/1k5tlDQeTVfWlo4_Rr9Hyt2qEhCw7vb3L
+- [Model card](docs/model_card.md)
+- [Team contributions](docs/team_contributions.md)
+- [AI usage disclosure](docs/ai_usage.md)
 
 ## Dataset citation
 
 Krizhevsky, A. (2009). *Learning multiple layers of features from tiny images*. University of Toronto. https://www.cs.toronto.edu/~kriz/cifar.html
 
-## Status
+## Final report
 
-Source modules and documentation are being organized. Before final submission, add the cleaned notebooks, final result files and figures, final team report, exact commit SHA, and verify that all report statements match the committed code and outputs.
+The final team report PDF and editable DOCX have not yet been added to this repository. Add the approved final versions under `docs/` after confirming the report's AI-use and contribution statements with both team members.
