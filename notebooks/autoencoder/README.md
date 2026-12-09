@@ -1,1 +1,0 @@
-Add the cleaned autoencoder Colab notebook here: Image_Denoising_Autoencoder_Masum.ipynb. The original working notebook remains in Google Drive; see the root README.
