@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5in}
+{\Large University of Idaho\par}
+\vspace{0.5in}
+{\huge\bfseries Individual Contribution Report\par}
+\vspace{0.35in}
+{\Large Image Denoising with Classical Filters and a Convolutional Autoencoder\par}
+\vspace{0.8in}
+{\large Syed Masum\par}
+\vspace{0.2in}
+CS 4715 \textbar\ Fall 2026
+\vfill
+\end{titlepage}
+
+\section{Overview}
+My primary contribution to this project was the development and evaluation of the convolutional autoencoder used for image denoising. The project investigates whether a learned model can remove additive Gaussian noise from CIFAR-10 images while preserving image structure. My work covered the model architecture, training pipeline, learning-rate selection, final training runs, and analysis of the autoencoder results.
+
+\section{Model Development}
+I developed a convolutional autoencoder in PyTorch. Its encoder uses convolutional layers to extract image features and reduce spatial dimensions. The decoder uses transposed convolutional layers to reconstruct the image at its original resolution. ReLU activations are used between the main layers, and a sigmoid activation constrains the output pixel values to the range $[0,1]$.
+
+The network has 258,051 trainable parameters. It was trained using mean squared error (MSE), with noisy images as inputs and their corresponding clean images as targets. Gaussian noise was generated at standard deviations of 0.05, 0.10, and 0.20.
+
+\section{Learning-Rate Selection and Training}
+I compared learning rates of 0.001, 0.0005, and 0.0001. Each configuration was trained for five epochs using seed 42. I selected the configuration using mean validation peak signal-to-noise ratio (PSNR), rather than using the test set to tune the model. The learning rate of 0.001 achieved the highest recorded validation PSNR, approximately 25.98 dB.
+
+After selecting the learning rate, I trained the model for ten epochs with three random seeds: 123, 456, and 789. The best validation PSNR recorded for each run is shown in Table~\ref{tab:seeds}.
+
+\begin{table}[h]
+\centering
+\caption{Best validation PSNR for the three final training runs.}
+\label{tab:seeds}
+\begin{tabular}{ccc}
+\toprule
+Training seed & Best validation PSNR (dB) & Learning rate\\
+\midrule
+123 & 26.53 & 0.001\\
+456 & 26.73 & 0.001\\
+789 & 26.31 & 0.001\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I saved the best checkpoint from each run and used the trained models for the final test evaluation.
+
+\section{Evaluation and Results}
+I evaluated the autoencoder using PSNR, structural similarity index (SSIM), and MSE. PSNR and SSIM are better when higher, while MSE is better when lower. The mean autoencoder PSNR across the three final runs was 28.99 dB at noise level 0.05, 26.98 dB at 0.10, and 23.67 dB at 0.20.
+
+The results indicate that the autoencoder performed better than the two traditional baselines on average for the tested noise levels. Its performance nevertheless declined as the noise level increased. The worst-case image analysis also showed that a traditional filter could outperform the autoencoder on particular images. I included these cases in the interpretation rather than treating the average result as proof that the autoencoder was best for every image.
+
+\section{Challenges and Lessons Learned}
+An important part of the work was selecting a learning rate using validation results. The comparison showed why model settings should be tested systematically instead of chosen by assumption. Training with three different seeds also demonstrated that repeated runs are useful for understanding variation in model performance.
+
+I also learned that average metrics do not describe every reconstruction. Inspecting difficult examples helped identify cases where traditional filtering remained competitive. This reinforced the need to combine quantitative evaluation with visual and error analysis.
+
+\section{Conclusion}
+My main contribution was the deep-learning component of the project: implementing the convolutional autoencoder, selecting its learning rate, conducting the final seeded training runs, and evaluating its denoising performance. This work gave me practical experience with PyTorch model development, controlled experiments, checkpoint management, and image-quality evaluation. It also showed me the importance of reporting both overall performance and individual failure cases.
+
+\vspace{1em}
+\textit{This report describes my individual contribution to the team project.}
+\end{document}
