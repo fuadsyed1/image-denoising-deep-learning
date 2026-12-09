@@ -1,0 +1,7 @@
+numpy
+torch
+torchvision
+scipy
+scikit-image
+matplotlib
+pandas
