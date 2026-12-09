@@ -99,3 +99,11 @@ Krizhevsky, A. (2009). *Learning multiple layers of features from tiny images*. 
 ## Final report
 
 The final team report PDF and editable DOCX have not yet been added to this repository. Add the approved final versions under `docs/` after confirming the report's AI-use and contribution statements with both team members.
+
+
+## Individual contribution reports
+
+The following standalone LaTeX reports document each team member's individual contributions. They can be compiled separately with pdfLaTeX or uploaded to Overleaf:
+
+- [Syed Masum — Individual Contribution Report](docs/individual_reports/syed_masum_individual_report.tex)
+- [S Q Abdullah Al Mamun — Individual Contribution Report](docs/individual_reports/abdullah_al_mamun_individual_report.tex)
