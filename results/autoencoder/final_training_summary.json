@@ -1,0 +1,26 @@
+[
+    {
+        "seed": 123,
+        "epochs": 10,
+        "learning_rate": 0.001,
+        "best_validation_psnr": 26.533944550196328,
+        "checkpoint": "/content/drive/MyDrive/Image_Denoising_Project/02_Syed_Masum_Autoencoder/final_training_runs/cae_seed_123_best.pth",
+        "history": "/content/drive/MyDrive/Image_Denoising_Project/02_Syed_Masum_Autoencoder/final_training_runs/cae_seed_123_history.pt"
+    },
+    {
+        "seed": 456,
+        "epochs": 10,
+        "learning_rate": 0.001,
+        "best_validation_psnr": 26.72831529452006,
+        "checkpoint": "/content/drive/MyDrive/Image_Denoising_Project/02_Syed_Masum_Autoencoder/final_training_runs/cae_seed_456_best.pth",
+        "history": "/content/drive/MyDrive/Image_Denoising_Project/02_Syed_Masum_Autoencoder/final_training_runs/cae_seed_456_history.pt"
+    },
+    {
+        "seed": 789,
+        "epochs": 10,
+        "learning_rate": 0.001,
+        "best_validation_psnr": 26.308321598561605,
+        "checkpoint": "/content/drive/MyDrive/Image_Denoising_Project/02_Syed_Masum_Autoencoder/final_training_runs/cae_seed_789_best.pth",
+        "history": "/content/drive/MyDrive/Image_Denoising_Project/02_Syed_Masum_Autoencoder/final_training_runs/cae_seed_789_history.pt"
+    }
+]
