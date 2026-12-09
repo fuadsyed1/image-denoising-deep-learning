@@ -1,0 +1,12 @@
+{
+  "candidate_configurations": [
+    {"learning_rate": 0.001, "validation_psnr": 25.97721331596375},
+    {"learning_rate": 0.0005, "validation_psnr": 25.053015392684937},
+    {"learning_rate": 0.0001, "validation_psnr": 22.556660762151083}
+  ],
+  "selected_configuration": {"learning_rate": 0.001},
+  "selection_metric": "Mean validation PSNR",
+  "noise_levels": [0.05, 0.1, 0.2],
+  "tuning_seed": 42,
+  "epochs_per_configuration": 5
+}
