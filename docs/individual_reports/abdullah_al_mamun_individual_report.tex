@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5in}
+{\Large University of Idaho\par}
+\vspace{0.5in}
+{\huge\bfseries Individual Contribution Report\par}
+\vspace{0.35in}
+{\Large Image Denoising with Classical Filters and a Convolutional Autoencoder\par}
+\vspace{0.8in}
+{\large S Q Abdullah Al Mamun\par}
+\vspace{0.2in}
+CS 4715 \textbar\ Fall 2026
+\vfill
+\end{titlepage}
+
+\section{Overview}
+My primary contribution to this project was developing and evaluating the traditional image-denoising baseline. The baseline provided a reference point for assessing the convolutional autoencoder. My work focused on dataset preparation for the baseline experiments, Gaussian and median filtering, evaluation with image-quality metrics, and statistical comparison of methods.
+
+\section{Dataset Preparation}
+The experiments used CIFAR-10 images with dimensions of $32 \times 32$ pixels and three colour channels. The official training set was divided into 45,000 training images and 5,000 validation images using split seed 42. The standard test set contains 10,000 images and was reserved for final evaluation.
+
+To create the denoising task, additive Gaussian noise was applied at standard deviations of 0.05, 0.10, and 0.20. Pixel values were clipped to the interval $[0,1]$. Using the same noise levels made it possible to compare the traditional methods with the autoencoder under consistent test conditions.
+
+\section{Traditional Filtering Methods}
+I worked on the two traditional filtering approaches used as baselines: Gaussian filtering and median filtering.
+
+Gaussian filtering smooths an image by replacing pixel values with a weighted average of nearby values. It can reduce noise, but excessive smoothing can blur edges and fine details. Median filtering replaces a pixel with the median value in its local neighbourhood. It can preserve some edges while reducing noise, although its effectiveness depends on the image and noise level.
+
+Both methods were evaluated at all three noise levels. Their results showed that neither method was consistently best across every condition.
+
+\section{Evaluation and Baseline Results}
+I used three metrics to assess reconstruction quality. PSNR measures the relationship between signal strength and reconstruction error, with higher values indicating better results. SSIM measures structural similarity, where higher values indicate greater similarity. MSE measures average squared pixel error, where lower values indicate better results.
+
+Table~\ref{tab:baseline} summarizes the baseline mean PSNR values recorded in the project results.
+
+\begin{table}[h]
+\centering
+\caption{Baseline mean PSNR at each Gaussian noise level.}
+\label{tab:baseline}
+\begin{tabular}{ccc}
+\toprule
+Noise standard deviation & Gaussian filter (dB) & Median filter (dB)\\
+\midrule
+0.05 & 25.25 & 26.00\\
+0.10 & 24.20 & 23.74\\
+0.20 & 21.69 & 20.08\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Median filtering produced the higher mean PSNR at noise level 0.05. Gaussian filtering produced the higher mean PSNR at noise levels 0.10 and 0.20. These findings show that the best traditional filter depended on the noise level.
+
+\section{Paired Statistical Comparison}
+I also contributed to the statistical evaluation using paired bootstrap confidence intervals. In a paired comparison, the methods are evaluated on the same test images. The bootstrap resamples image-level paired differences, which helps account for variation in image difficulty shared by both methods.
+
+This analysis provides more useful evidence about the difference between methods than comparing two separate averages alone. It also helps show when the observed performance difference is sufficiently consistent across the test images and when the evidence remains inconclusive.
+
+\section{Challenges and Lessons Learned}
+One challenge in image denoising is balancing noise removal with the preservation of useful image details. A filter may reduce pixel-level error while also making edges and textures less clear. Comparing PSNR, SSIM, and MSE helped provide a broader view of reconstruction quality.
+
+I also learned that a single average score does not fully describe how a method behaves on individual images. Evaluating methods on the same test examples and examining paired differences helped make the comparison more meaningful.
+
+\section{Conclusion}
+My main contribution was establishing and evaluating the traditional denoising baseline. I worked on the Gaussian and median filtering experiments, image-quality evaluation, and paired statistical comparison. This work provided a reference for the autoencoder experiments and helped the team assess the strengths and limitations of both traditional and learned denoising approaches.
+
+\vspace{1em}
+\textit{This report describes my individual contribution to the team project.}
+\end{document}
