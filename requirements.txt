@@ -1,6 +1,10 @@
-numpy
-torch
+# Compatible runtime dependencies for the saved Colab notebooks.
+# The historical notebook captured torch 2.14.1+cu130, but did not save
+# a complete pip freeze; remaining packages are intentionally not given
+# fabricated exact pins. See docs/reproducibility.md for version capture.
+torch==2.14.1
 torchvision
+numpy
 scipy
 scikit-image
 matplotlib
