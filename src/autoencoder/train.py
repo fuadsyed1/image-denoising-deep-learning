@@ -6,7 +6,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-from autoencoder import ConvAutoencoder
+from .autoencoder import ConvAutoencoder
 
 NOISE_LEVELS = (0.05, 0.10, 0.20)
 
